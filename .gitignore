@@ -27,6 +27,7 @@ models/
 checkpoints/
 artifacts/
 weights/
+outputs/
 *.h5
 *.hdf5
 *.pkl

@@ -13,7 +13,10 @@ dependencies = [
     "numpy",
     "pandas",
     "scikit-learn",
-    "scipy"
+    "scipy",
+    "PyYAML",
+    "pyarrow",
+    "joblist"
 ]
 
 [project.optional-dependencies]
@@ -30,7 +33,7 @@ dev = [
 ]
 
 [tool.setuptools.packages.find]
-where = ["src"]
+where = [".", "src"]
 
 [tool.ruff]
 line-length = 120

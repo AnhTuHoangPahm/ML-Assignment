@@ -270,7 +270,7 @@ Phase 2 – Baseline pipeline
 - (Submission generation.)
 
 Phase 3 – Team experimentation
-- có data -> Viết train pipeline hoàn chỉnh
+- Viết train pipeline hoàn chỉnh
 - Experiment configs.
 - Model comparison.
 - Experiment tracking.

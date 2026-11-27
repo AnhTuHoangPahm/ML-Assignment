@@ -11,11 +11,11 @@ RAW_DATA_DIR = DATA_DIR / "raw"
 INTERIM_DATA_DIR = DATA_DIR / "interim"
 PROCESSED_DATA_DIR = DATA_DIR / "processed"
 
-OUTPUT_DIR = PROJ_ROOT / "output"
+OUTPUT_DIR = PROJ_ROOT / "outputs"
 EXPERIMENT_DIR = OUTPUT_DIR / "experiments"
 SUBMISSION_DIR = OUTPUT_DIR / "submissions"
 
 CONFIG_DIR = PROJ_ROOT / "configs"
 
 # Reproducibility
-DEFAULT_RANDOM_SEED = 910
+DEFAULT_RANDOM_SEED = 42

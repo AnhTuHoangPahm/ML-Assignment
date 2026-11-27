@@ -70,6 +70,8 @@ fonttools==4.68.0
     # via matplotlib
 fqdn==1.6.0
     # via jsonschema
+frostwork==0.2.2
+    # via w3lib
 h11==0.16.0
     # via httpcore
 httpcore==1.0.9
@@ -108,6 +110,8 @@ jinja2==3.1.6
     #   nbconvert
 joblib==1.6.0
     # via scikit-learn
+joblist==2.0.3
+    # via ml-challenge-kaggle (pyproject.toml)
 json5==0.17.3
     # via jupyterlab-server
 jsonpointer==3.12
@@ -242,6 +246,8 @@ psutil==7.2.2
     #   ipython
 pure-eval==0.2.4
     # via stack-data
+pyarrow==26.0.1
+    # via ml-challenge-kaggle (pyproject.toml)
 pycparser==3.12
     # via cffi
 pygments==2.21.0
@@ -272,7 +278,9 @@ pywinpty==3.1.2
     #   jupyter-server-terminals
     #   terminado
 pyyaml==6.0.3
-    # via jupyter-events
+    # via
+    #   jupyter-events
+    #   ml-challenge-kaggle (pyproject.toml)
 pyzmq==27.3.0
     # via
     #   ipykernel
@@ -356,6 +364,7 @@ typing-extensions==4.16.0
     # via
     #   anyio
     #   beautifulsoup4
+    #   frostwork
     #   jupyter-client
 tzdata==2026.6
     # via
@@ -366,6 +375,8 @@ uri-template==1.3.0
     # via jsonschema
 urllib3==2.8.0
     # via requests
+w3lib==2.6.0
+    # via joblist
 wcwidth==0.9.4
     # via prompt-toolkit
 webcolors==25.10.0
