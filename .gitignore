@@ -27,6 +27,7 @@ models/
 checkpoints/
 artifacts/
 weights/
+outputs/
 *.h5
 *.hdf5
 *.pkl
@@ -57,3 +58,6 @@ htmlcov/
 
 # Profiling / notebooks
 .profile
+
+# Personal Notes
+notes/
