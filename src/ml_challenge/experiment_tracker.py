@@ -1,5 +1,6 @@
 import hashlib
 import json
+import re
 from pathlib import Path
 
 import pandas as pd
@@ -21,9 +22,21 @@ def make_experiment_id(model_name, params, dataset_fingerprint, seed):
 
     return hashlib.sha256(serialized.encode()).hexdigest()[:12]
 
+def slugify(value):
+    value = str(value).lower()
 
-def get_experiment_dir(root, experiment_id):
-    return Path(root) / experiment_id
+    value = re.sub(
+        r"[^a-z0-9]+",
+        "_",
+        value,
+    )
+
+    return value.strip("_")
+
+
+def get_experiment_dir(root, model_name, experiment_id):
+    model_name_slug = slugify(model_name)
+    return Path(root) / model_name_slug / experiment_id
 
 
 def experiment_completed(experiment_dir):

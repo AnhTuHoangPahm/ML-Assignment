@@ -21,15 +21,16 @@ from ml_challenge.experiment_tracker import (
     update_leaderboard,
 )
 
-def save_submission(test_ids, test_proba, experiment_id):
+def save_submission(test_ids, test_proba, model_name, experiment_id):
     SUBMISSION_DIR.mkdir(parents=True, exist_ok=True)
 
     submission = pd.DataFrame({
         "id": test_ids,
         "is_fraud": test_proba,
     })
+    model_name_slug = model_name.lower().replace(" ", "_")
 
-    submission_path = SUBMISSION_DIR / f"{experiment_id}.csv"
+    submission_path = SUBMISSION_DIR / f"{model_name_slug}_{experiment_id}.csv"
 
     submission.to_csv(
         submission_path,
@@ -42,8 +43,9 @@ def save_submission(test_ids, test_proba, experiment_id):
 
 
 def run_experiment(config, dataset):
-    model_name = config["model"]["name"]
-    params = config["model"].get("params", {})
+    model_spec = config["model"]
+    model_name = model_spec.get("name", model_spec.get("class_path"))
+    params = model_spec.get("params", {})
     seed = config.get("seed", DEFAULT_RANDOM_SEED)
 
     # Dataset fingerprint from Phase 1/4 cache
@@ -58,10 +60,15 @@ def run_experiment(config, dataset):
 
     experiment_dir = get_experiment_dir(
         EXPERIMENT_DIR,
+        model_name,
         experiment_id,
     )
 
     experiment_dir.mkdir(parents=True, exist_ok=True)
+    submission_path = (
+        SUBMISSION_DIR
+        / f"{model_name.lower().replace(' ', '_')}_{experiment_id}.csv"
+    )
 
     # Skip training if artifacts already exist
     if experiment_completed(experiment_dir):
@@ -70,8 +77,6 @@ def run_experiment(config, dataset):
             encoding="utf-8",
         ) as f:
             metrics = json.load(f)
-
-        submission_path = SUBMISSION_DIR / f"{experiment_id}.csv"
         
         # recreate submission in case the training is skipped (done before) and earlier submission is missing
         if not submission_path.exists():
@@ -84,6 +89,7 @@ def run_experiment(config, dataset):
             save_submission(
                 test_ids=dataset.test_ids,
                 test_proba=test_proba,
+                model_name=model_name,
                 experiment_id=experiment_id,
             )
 
@@ -104,8 +110,7 @@ def run_experiment(config, dataset):
     print(f"[TRAIN] {model_name}: {experiment_id}")
 
     pipeline = build_pipeline(
-        model_name=model_name,
-        params=params,
+        model_spec=model_spec,
         X_train=dataset.X_train,
     )
 
@@ -140,6 +145,7 @@ def run_experiment(config, dataset):
     save_submission(
         test_ids=dataset.test_ids,
         test_proba=test_proba,
+        model_name=model_name,
         experiment_id=experiment_id
     )
 

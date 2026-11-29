@@ -1,34 +1,68 @@
-from sklearn.ensemble import RandomForestClassifier, ExtraTreesClassifier
-from sklearn.linear_model import LogisticRegression
-from sklearn.ensemble import HistGradientBoostingClassifier
-from xgboost import XGBClassifier
+import importlib
+
 from sklearn.pipeline import Pipeline
 
 from ml_challenge.data.preprocessing import build_preprocessor
 
 
-MODEL_REGISTRY = {
-    "logistic_regression": LogisticRegression,
-    "random_forest": RandomForestClassifier,
-    "extra_trees": ExtraTreesClassifier,
-    "hist_gradient_boosting": HistGradientBoostingClassifier,
-    "xgboost": XGBClassifier
-}
+SKLEARN_MODULES = [
+    "sklearn.ensemble",
+    "sklearn.neural_network",
+    "sklearn.linear_model",
+    "sklearn.tree",
+    "sklearn.svm",
+    "sklearn.neighbors",
+]
 
 
-def create_model(model_name: str, params: dict):
-    if model_name not in MODEL_REGISTRY:
-        raise ValueError(
-            f"Unsupported model: {model_name}. "
-            f"Available: {list(MODEL_REGISTRY)}"
-        )
+def resolve_model_class(model_spec: dict):
+    """
+    Resolve a model class without a static registry.
 
-    return MODEL_REGISTRY[model_name](**params)
+    Supported:
+    1. model.class_path:
+       "xgboost.XGBClassifier"
+       "sklearn.ensemble.RandomForestClassifier"
+    2. model.name:
+       "RandomForestClassifier"
+       "LogisticRegression"
+    """
+
+    class_path = model_spec.get("class_path")
+
+    # Explicit import path
+    if class_path:
+        module_name, class_name = class_path.rsplit(".", 1)
+
+        module = importlib.import_module(module_name)
+        return getattr(module, class_name)
+
+    # Auto-discovery in common sklearn modules
+    model_name = model_spec["name"]
+
+    for module_name in SKLEARN_MODULES:
+        module = importlib.import_module(module_name)
+
+        model_class = getattr(module, model_name, None)
+
+        if model_class is not None:
+            return model_class
+
+    raise ValueError(
+        f"Cannot resolve model '{model_name}'. "
+        "Use 'class_path' to specify its full import path."
+    )
 
 
-def build_pipeline(model_name: str, params: dict, X_train):
+def create_model(model_spec: dict):
+    model_class = resolve_model_class(model_spec)
+    params = model_spec.get("params", {})
+    return model_class(**params)
+
+
+def build_pipeline(model_spec: dict, X_train):
     preprocessor = build_preprocessor(X_train)
-    model = create_model(model_name, params)
+    model = create_model(model_spec)
 
     return Pipeline([
         ("preprocessor", preprocessor),

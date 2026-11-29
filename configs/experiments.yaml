@@ -4,7 +4,7 @@ validation_size: 0.2
 experiments:
 
   - model:
-      name: logistic_regression
+      name: LogisticRegression
       params:
         C: 0.005
         max_iter: 1000
@@ -12,7 +12,7 @@ experiments:
         random_state: 42
 
   - model:
-      name: random_forest
+      name: RandomForestClassifier
       params:
         n_estimators: 200
         max_depth: null
@@ -21,7 +21,7 @@ experiments:
         random_state: 42
 
   - model:
-      name: extra_trees
+      name: ExtraTreesClassifier
       params:
         n_estimators: 200
         max_depth: null
@@ -30,7 +30,7 @@ experiments:
         random_state: 42
 
   - model:
-      name: hist_gradient_boosting
+      name: HistGradientBoostingClassifier
       params:
         learning_rate: 0.1
         max_iter: 200
@@ -40,7 +40,8 @@ experiments:
         random_state: 42
   
   - model:
-      name: xgboost
+      name: XGBClassifier
+      class_path: xgboost.XGBClassifier
       params:
         n_estimators: 500
         learning_rate: 0.05
@@ -50,6 +51,107 @@ experiments:
         colsample_bytree: 0.8
         reg_lambda: 1.0
         reg_alpha: 0.0
+        # gamma: 0.0
         random_state: 42
         n_jobs: -1
-        eval_metric: "auc"
+        eval_metric: auc
+
+  - model:
+      name: LGBMClassifier
+      class_path: lightgbm.LGBMClassifier
+      params:
+        n_estimators: 500
+        learning_rate: 0.05
+        max_depth: -1
+        num_leaves: 31
+        min_child_samples: 20
+        subsample: 0.8
+        subsample_freq: 1
+        colsample_bytree: 0.8
+        reg_lambda: 1.0
+        reg_alpha: 0.0
+        random_state: 42
+        n_jobs: -1
+        verbosity: -1
+  
+  - model:
+      name: CatBoostClassifier
+      class_path: catboost.CatBoostClassifier
+      params:
+        iterations: 500
+        learning_rate: 0.05
+        depth: 6
+        loss_function: Logloss
+        eval_metric: AUC
+        l2_leaf_reg: 3.0
+        random_seed: 42
+        verbose: 0
+        allow_writing_files: false
+        thread_count: -1
+
+  - model:
+      name: AdaBoostClassifier
+      params:
+        n_estimators: 200
+        learning_rate: 0.5
+        random_state: 42
+  
+  - model:
+      name: MLPClassifier
+      params:
+        hidden_layer_sizes: [128, 64]
+        activation: relu
+        solver: adam
+        alpha: 0.001
+        learning_rate_init: 0.001
+        max_iter: 300
+        early_stopping: True
+        validation_fraction: 0.1
+        n_iter_no_change: 15
+        random_state: 42
+  
+  # - model:
+  #     name: XGBRFClassifier
+  #     class_path: xgboost.XGBRFClassifier
+  #     params:
+  #       n_estimators: 300
+  #       max_depth: 6
+  #       learning_rate: 1.0
+  #       subsample: 0.8
+  #       colsample_bynode: 0.8
+  #       reg_lambda: 1.0
+  #       random_state: 42
+  #       n_jobs: -1
+
+      
+  # - model: # 8d1cfe638e4a
+  #     name: MLPClassifier
+  #     class_path: sklearn.neural_network.MLPClassifier
+  #     params:
+  #       hidden_layer_sizes: [64, 32]
+  #       activation: relu
+  #       solver: adam
+  #       alpha: 0.001
+  #       batch_size: 1024
+  #       learning_rate_init: 0.001
+  #       max_iter: 200
+  #       early_stopping: True
+  #       validation_fraction: 0.1
+  #       n_iter_no_change: 10
+  #       random_state: 42
+  
+  # - model: # 8fd4896da31c
+  #     name: MLPClassifier
+  #     class_path: sklearn.neural_network.MLPClassifier
+  #     params:
+  #       hidden_layer_sizes: [128]
+  #       activation: relu
+  #       solver: adam
+  #       alpha: 0.0001
+  #       batch_size: 1024
+  #       learning_rate_init: 0.001
+  #       max_iter: 200
+  #       early_stopping: True
+  #       validation_fraction: 0.1
+  #       n_iter_no_change: 10
+  #       random_state: 42
