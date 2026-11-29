@@ -1,6 +1,9 @@
 import pandas as pd
 from sklearn.metrics import roc_auc_score, average_precision_score
 
+# full data on each model's seed avg, and final result
+# reuse after running seed avg & ensemble for Leave-one-out then compute ROC-AUC and PR-AUC delta
+# to estimate model's contribution to the preiction
 PRED_PATH = "outputs/submissions/seed_ensemble/validation_predictions.csv"
 
 WEIGHTS = {
