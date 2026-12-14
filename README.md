@@ -54,10 +54,9 @@ project-root/
 │   └── ...
 │
 ├── configs/                          # config các mô hình và experiments
-│   ├── baseline.yaml
-│   └── experiments/
-│       ├── random_forest.yaml
-│       └── ...
+│   └── experiments.yaml
+│
+│
 ├── src/
 │   └── ml_challenge/
 │       ├── __init__.py
@@ -66,8 +65,11 @@ project-root/
 │       ├── data/                     # Layer 1
 │       │   ├── __init__.py
 │       │   ├── loader.py
-│       │   ├── pre_processing.py    # clean & pre-processing, 2 module 1 file
-│       │   └── validation.py         # Kiểm tra input: cột bắt buộc, kiểu dữ liệu, nulls, ...
+│       │   ├── preprocessing.py      # clean & pre-processing
+│       │   ├── processing.py         # should be named feature-engineering
+│       │   ├── splitter.py           # chia tập train/validate 
+│       │   ├── validation.py         # Kiểm tra input: cột bắt buộc, kiểu dữ liệu, nulls, ...
+│       │   └── ...
 │       │
 │       ├── features/                 # Layer 2
 │       │   ├── __init__.py
@@ -75,21 +77,17 @@ project-root/
 │       │
 │       ├── modeling/                 # Layer 3
 │       │   ├── __init__.py
-│       │   ├── trainer.py
+│       │   ├── models.py
 │       │   ├── evaluator.py
-│       │   └── validation.py         # chiến lược đánh giá mô hình: train/validation split, cross-validation, fold
+│       │   └── X validation.py       # chiến lược đánh giá mô hình: train/validation split, cross-validation, fold
 │       │
-│       ├── pipeline/                # Layer 4 & chạy pipeline
-│       │   ├── __init__.py
-│       │   └── training.py
-│       │
-│       └── utils/
-│           ├── __init__.py
-│           └── reproducibility.py    # module, code tái sử dụng (DRY)
+│       └── pipeline/                 # Layer 4 & chạy pipeline
+│           └── training.py
 │
 ├── scripts/
 │   ├── train.py
-│   └── predict.py
+│   ├── cross-validate.py
+│   └── ...
 │
 ├── tests/
 │
@@ -170,11 +168,9 @@ pipelines/training.py
        |
        +---- data/loader.py
        |
-       +---- features/engineering.py
+       +---- (data processing)
        |
-       +---- modeling/trainer.py
-       |
-       +---- modeling/validation.py
+       +---- modeling/models.py
        |
        +---- modeling/evaluator.py
        |
@@ -213,12 +209,12 @@ Có thể tổ chức `outputs/` như sau:
 ```text
 outputs/
 ├── experiments/            # experiment artifacts 
-│   ├── exp_001/
+│   ├── <name>/
 │   │   ├── metrics.json
 │   │   ├── predictions.csv
 │   │   └── config.toml
 │   │
-│   └── exp_002/
+│   └── <name>/ ...
 │
 └── submissions/
     ├── submission_001.csv
@@ -226,13 +222,11 @@ outputs/
     ...
 ```
 Một `experiment` cần ghi nhận tối thiểu:  
-- Experiment ID.
-- Author
 - Model và hyperparameters.
 - Random seed.
 - Validation strategy.
 - Feature configuration.
-- CV (cross validation) score.
+- Metrics
 - Kaggle Score (submission) nếu có.
 
 # 6. Contributing
